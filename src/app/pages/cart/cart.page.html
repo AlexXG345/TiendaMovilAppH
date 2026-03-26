@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Carrito de Compras</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="cart.items.length === 0" class="empty-cart">
+    <ion-icon name="cart-outline" class="empty-icon"></ion-icon>
+    <h2>Tu carrito está vacío</h2>
+    <p>Agrega productos para comenzar</p>
+    <ion-button expand="block" (click)="continueShopping()">
+      Ir a Tienda
+    </ion-button>
+  </div>
+
+  <div *ngIf="cart.items.length > 0">
+    <ion-list>
+      <ion-item-sliding *ngFor="let item of cart.items">
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <img [src]="item.product.image" [alt]="item.product.name" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ item.product.name }}</h2>
+            <p>${{ item.product.price | number:'1.2-2' }}</p>
+            <p>Stock disponible: {{ item.product.stock }}</p>
+          </ion-label>
+          <ion-label slot="end" class="ion-text-right">
+            <h2>${{ item.subtotal | number:'1.2-2' }}</h2>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-buttons slot="start">
+            <ion-button (click)="updateQuantity(item, item.quantity - 1)">
+              <ion-icon name="remove"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-label class="ion-text-center">
+            {{ item.quantity }}
+          </ion-label>
+          <ion-buttons slot="end">
+            <ion-button (click)="updateQuantity(item, item.quantity + 1)">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="removeItem(item)">
+            <ion-icon slot="iconOnly" name="trash"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <div class="cart-summary ion-padding">
+      <ion-item>
+        <ion-label>Subtotal ({{ cart.itemCount }} productos)</ion-label>
+        <ion-label slot="end" class="ion-text-right">
+          <strong>${{ cart.total | number:'1.2-2' }}</strong>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>Envío</ion-label>
+        <ion-label slot="end" class="ion-text-right">
+          <strong>Gratis</strong>
+        </ion-label>
+      </ion-item>
+      <ion-item class="total-item">
+        <ion-label>Total</ion-label>
+        <ion-label slot="end" class="ion-text-right">
+          <h2 class="total-price">${{ cart.total | number:'1.2-2' }}</h2>
+        </ion-label>
+      </ion-item>
+
+      <ion-button expand="block" size="large" (click)="checkout()">
+        Proceder al Pago
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

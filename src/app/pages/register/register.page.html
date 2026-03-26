@@ -1,0 +1,47 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="logo-container">
+      <ion-icon name="person-add-outline" class="logo-icon"></ion-icon>
+      <h1>Crear Cuenta</h1>
+      <p>Regístrate para comenzar</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <ion-item>
+        <ion-label position="floating">Nombre Completo</ion-label>
+        <ion-input type="text" formControlName="name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Correo Electrónico</ion-label>
+        <ion-input type="email" formControlName="email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input type="password" formControlName="password"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Teléfono (Opcional)</ion-label>
+        <ion-input type="tel" formControlName="phone"></ion-input>
+      </ion-item>
+
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        [disabled]="registerForm.invalid || loading"
+        class="ion-margin-top">
+        Registrarse
+      </ion-button>
+    </form>
+
+    <div class="ion-text-center ion-margin-top">
+      <p>¿Ya tienes cuenta? 
+        <ion-text color="primary" (click)="goToLogin()" class="clickable">
+          Inicia Sesión
+        </ion-text>
+      </p>
+    </div>
+  </div>
+</ion-content>
